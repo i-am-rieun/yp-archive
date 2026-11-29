@@ -76,10 +76,10 @@ button, input, select { font: inherit; }
   align-items: center;
   gap: 12px;
   padding: 16px;
-  border: 1px solid var(--news-line);
+  border: 0 !important;
   border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 5px 18px rgba(80, 45, 55, .035);
+  background: #fff0f4 !important;
+  box-shadow: none !important;
 }
 .news-search {
   display: flex;

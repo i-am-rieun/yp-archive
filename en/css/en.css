@@ -5,3 +5,50 @@
 .lang-switch-group .lang-switch.is-active{background:var(--ink);color:#fff}
 .lang-switch-group .lang-switch:hover{color:var(--accent)}
 .lang-switch-group .lang-switch.is-active:hover{color:#fff}
+
+/* Responsive layout: tablet and mobile */
+@media (min-width:641px) and (max-width:1024px){
+  .en-header-inner,.en-main,.en-footer-inner{width:calc(100% - 40px)}
+  .en-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .en-profile{grid-template-columns:160px minmax(0,1fr);gap:20px}
+}
+@media(max-width:640px){
+  .en-header-inner,.en-main,.en-footer-inner{width:calc(100% - 32px)}
+  .en-header-inner{min-height:0;padding:12px 0;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px}
+  .en-brand{font-size:20px}
+  .en-nav{width:100%;display:flex;flex-wrap:nowrap;align-items:center;gap:7px;overflow-x:auto;padding:3px 0 5px;scrollbar-width:thin}
+  .en-nav>a{flex:0 0 auto;white-space:nowrap}
+  .en-nav .lang-switch-group{margin-left:auto;flex:0 0 auto}
+  .en-main{padding:24px 0 48px;min-height:65vh}
+  .en-hero{padding:18px 0 24px}
+  .en-hero h1{font-size:clamp(27px,7vw,36px);line-height:1.18}
+  .en-hero p{font-size:15px;line-height:1.6}
+  .en-section{margin:24px 0}
+  .en-section h2{font-size:19px}
+  .en-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .en-card{padding:12px;border-radius:10px}
+  .en-card h3{font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+  .en-card p,.en-muted{font-size:13px;line-height:1.5}
+  .en-metrics{gap:8px;flex-wrap:wrap;font-size:11px}
+  .en-toolbar{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+  .en-input,.en-select{width:100%;min-height:44px;font-size:16px}
+  .en-button,.en-tab{min-height:42px}
+  .en-list{gap:8px}
+  .en-row{padding:12px;gap:9px;align-items:flex-start;flex-direction:column}
+  .en-profile{grid-template-columns:1fr;gap:14px}
+  .en-profile img{max-width:128px}
+  .en-pills{gap:7px}
+  .en-footer{padding:16px 0}
+}
+@media(max-width:400px){
+  .en-header-inner,.en-main,.en-footer-inner{width:calc(100% - 24px)}
+  .en-grid{gap:7px}
+  .en-card{padding:10px}
+  .en-card h3{font-size:13px}
+  .en-nav{gap:5px}
+  .en-nav>a{font-size:13px}
+  .lang-switch-group .lang-switch{padding:6px 8px;font-size:11px}
+}
+@media(hover:none) and (pointer:coarse){
+  .en-nav a,.en-button,.en-tab,.lang-switch-group .lang-switch{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+}

@@ -10,6 +10,7 @@
 <meta name="description" content="나는 SOLO, 나솔사계, 솔로지옥, 돌싱앤모솔, 모태솔로지만 연애는 하고 싶어, 돌싱글즈, 하트시그널, 하트페어링, 환승연애의 출연자와 커플 정보를 모은 연프도감입니다.">
 <link href="css/root_color.css" rel="stylesheet"/>
 <link href="css/root_index.css" rel="stylesheet"/>
+<link href="css/prediction-event.css" rel="stylesheet"/>
 <link href="css/root_header.css" rel="stylesheet"/>
 <link href="css/user-report.css" rel="stylesheet"/>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -38,6 +39,32 @@
 <div aria-label="최근 및 인기 검색어" class="catalog-search-rankings" hidden="" id="catalogSearchRankings"></div>
 <div aria-live="polite" class="catalog-search-results" hidden="" id="catalogSearchResults"></div>
 </div></section>
+<section class="prediction-feature" id="prediction-event" aria-labelledby="predictionFeatureTitle">
+<div class="container">
+  <div class="prediction-feature-head">
+    <div><span class="prediction-eyebrow">ON-AIR SPECIAL</span><h2 id="predictionFeatureTitle">나의 연애 예측은?</h2><p>방송 중인 세 프로그램의 최종 커플을 예측하고 다른 시청자의 선택과 비교해 보세요.</p></div>
+    <span class="prediction-live-label">참여형 이벤트</span>
+  </div>
+  <div class="prediction-event-grid" id="predictionEventGrid" aria-live="polite"><p class="prediction-loading">이벤트 정보를 불러오는 중입니다.</p></div>
+</div>
+</section>
+<dialog class="prediction-dialog" id="predictionDialog" aria-labelledby="predictionDialogTitle">
+  <div class="prediction-dialog-inner">
+    <div class="prediction-dialog-head"><div><span class="prediction-eyebrow">MY LOVE PREDICTION</span><h2 id="predictionDialogTitle">나의 연애 예측은?</h2><p id="predictionDialogDescription"></p></div><button type="button" class="prediction-close" id="predictionDialogClose" aria-label="닫기">×</button></div>
+    <div class="prediction-dialog-content">
+      <div class="prediction-form" id="predictionForm">
+        <label>예측할 남성 출연자<select id="predictionMale" required><option value="">남성 출연자 선택</option></select></label>
+        <label>예측할 여성 출연자<select id="predictionFemale" required><option value="">여성 출연자 선택</option></select></label>
+        <p class="prediction-note" id="predictionDeadline"></p>
+        <p class="prediction-feedback" id="predictionFeedback" role="status" aria-live="polite"></p>
+        <button type="button" class="prediction-submit" id="predictionSubmit">예측 저장</button>
+        <p class="prediction-device-note">예측은 현재 브라우저에 연결된 참여 정보로 저장됩니다. 브라우저 데이터 삭제 또는 기기 변경 시 기존 예측을 불러올 수 없습니다.</p>
+      </div>
+      <section class="prediction-stats" aria-labelledby="predictionStatsTitle"><div class="prediction-stats-heading"><h3 id="predictionStatsTitle">시청자 예측 현황</h3><span id="predictionTotal">집계 중</span></div><div id="predictionStatsList"><p class="prediction-loading">예측 현황을 불러오는 중입니다.</p></div></section>
+      <section class="prediction-result" id="predictionResult" hidden></section>
+    </div>
+  </div>
+</dialog>
 <section class="catalog-section" id="programs"><div class="container"><div class="section-heading"><div><h2>| 프로그램</h2><p>좋아하는 연애 리얼리티를 선택해 아카이브를 둘러보세요.</p></div><span class="section-count">09 PROGRAMS</span></div><div class="program-grid"><a aria-label="나는 SOLO 아카이브 보기" class="program-card" href="01_solo/solo_index.html" id="program-nsolo" data-metrics-slug="solo">
 <div class="program-art"><img alt="나는 SOLO 대표 이미지" loading="lazy" src="img/01.webp"/></div>
 <div class="program-info"><h3>나는 SOLO <span class="on-air-badge" aria-label="현재 방영 중">ON AIR</span></h3><p>진짜 사랑을 찾는 솔로들의 이야기</p><div class="program-metrics" data-metrics-program="나는 SOLO"><span><strong data-metric="seasons">집계 중</strong><small>기수</small></span><span><strong data-metric="cast">집계 중</strong><small>출연자수</small></span><span><strong data-metric="couples">집계 중</strong><small>커플수</small></span></div></div></a>
@@ -76,6 +103,7 @@
 <script src="js/site-ui.js"></script>
 <script src="js/catalog-search.js"></script>
 <script src="js/root_index.js"></script>
+<script src="js/prediction-event.js"></script>
 
 <script>
 /* 일반 페이지 콘텐츠 복사 제한: 텍스트 선택은 허용하고 복사 이벤트만 차단합니다. 입력 영역은 예외입니다. */

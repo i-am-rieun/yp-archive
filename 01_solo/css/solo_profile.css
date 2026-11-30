@@ -564,3 +564,37 @@
 .profile-main.profile-male > .profile-breadcrumbs a { color: var(--color-status-blue-bright) !important; }
 .profile-main.profile-female > .profile-breadcrumbs a:hover { color: var(--color-status-pink-deep) !important; }
 .profile-main.profile-male > .profile-breadcrumbs a:hover { color: var(--color-status-blue-text) !important; }
+
+
+/* 방송 속 어록 */
+.quote-item{
+  grid-template-columns:minmax(0,1fr);
+  gap:.45rem;
+  padding:.8rem 0;
+}
+.quote-text{
+  font-size:.95rem;
+  overflow-wrap:anywhere;
+}
+.quote-meta{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.65rem;
+}
+.quote-episode{
+  white-space:normal;
+}
+.quote-replay-link{
+  display:inline-flex;
+  align-items:center;
+  padding:.25rem .55rem;
+  border:1px solid var(--profile-line);
+  border-radius:999px;
+  color:var(--profile-accent);
+  font-size:.78rem;
+  font-weight:700;
+}
+.quote-replay-link:hover{
+  background:var(--profile-accent-light);
+}

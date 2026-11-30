@@ -52,3 +52,10 @@
 @media(hover:none) and (pointer:coarse){
   .en-nav a,.en-button,.en-tab,.lang-switch-group .lang-switch{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 }
+
+
+.en-quote-list{display:grid;gap:12px}
+.en-quote{padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.en-quote p{margin:0;line-height:1.65;overflow-wrap:anywhere}
+.en-quote>div{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:9px;color:var(--muted);font-size:13px}
+.en-quote a{color:var(--accent);font-weight:700}

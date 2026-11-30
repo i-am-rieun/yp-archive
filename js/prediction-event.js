@@ -58,11 +58,14 @@
   }
 
   function renderEvents(events, castsBySeason, statsByEvent, castMap) {
-    if (!events.length) {
-      cards.innerHTML = '<p class="section-empty">현재 진행 중인 이벤트가 없습니다.</p>';
+    const activeEvents = events.filter(isOpen);
+    const section = cards.closest('.prediction-section');
+    if (section) section.hidden = !activeEvents.length;
+    if (!activeEvents.length) {
+      cards.innerHTML = '';
       return;
     }
-    cards.innerHTML = events.map(event => {
+    cards.innerHTML = activeEvents.map(event => {
       const roster = castsBySeason[event.season_id] || [];
       const males = roster.filter(person => person.gender === 'male');
       const females = roster.filter(person => person.gender === 'female');
@@ -78,9 +81,11 @@
   async function loadEvents() {
     try {
       const { data: events, error } = await db.from('prediction_events')
-        .select('event_key,title,description,season_id,status,closes_at').order('id');
+        .select('event_key,title,description,season_id,status,closes_at,is_published,deleted_at').eq('is_published', true).is('deleted_at', null).order('id');
       if (error) throw error;
-      const seasonIds = [...new Set((events || []).map(item => item.season_id))];
+      const activeEvents = (events || []).filter(isOpen);
+      if (!activeEvents.length) { renderEvents([], {}, {}, {}); return; }
+      const seasonIds = [...new Set(activeEvents.map(item => item.season_id))];
       const { data: casts, error: castError } = await db.from('cast_members')
         .select('id,season_id,name,gender,is_published').in('season_id', seasonIds).eq('is_published', true);
       if (castError) throw castError;
@@ -90,11 +95,13 @@
         (bySeason[person.season_id] ||= []).push(person);
         castMap[String(person.id)] = person;
       });
-      const statsEntries = await Promise.all((events || []).map(async item => [item.event_key, await fetchStats(item.event_key, item.status)]));
-      renderEvents(events || [], bySeason, Object.fromEntries(statsEntries), castMap);
+      const statsEntries = await Promise.all(activeEvents.map(async item => [item.event_key, await fetchStats(item.event_key, item.status)]));
+      renderEvents(activeEvents, bySeason, Object.fromEntries(statsEntries), castMap);
     } catch (error) {
       console.error('[연애 예측 이벤트]', error);
-      cards.innerHTML = '<p class="section-empty">이벤트 정보를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.</p>';
+      const section = cards.closest('.prediction-section');
+      if (section) section.hidden = true;
+      cards.innerHTML = '';
     }
   }
 
@@ -105,9 +112,13 @@
     button.disabled = true;
     try {
       const { data: eventData, error } = await db.from('prediction_events')
-        .select('event_key,title,description,season_id,status,closes_at').eq('event_key', key).single();
+        .select('event_key,title,description,season_id,status,closes_at,is_published,deleted_at').eq('event_key', key).eq('is_published', true).is('deleted_at', null).single();
       if (error) throw error;
-      const canParticipate = isOpen(eventData);
+      if (!isOpen(eventData)) {
+        await loadEvents();
+        return;
+      }
+      const canParticipate = true;
       const { data: castData, error: castError } = await db.from('cast_members')
         .select('id,season_id,name,gender').eq('season_id', eventData.season_id).eq('is_published', true);
       if (castError) throw castError;

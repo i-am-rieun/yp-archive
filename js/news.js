@@ -66,60 +66,63 @@
   function buildNewsRows(newsRows, seasons, castMembers, programs, newsCastLinks) {
     const programById = new Map(programs.map((program) => [String(program.id), program]));
     const seasonById = new Map();
-
     seasons.forEach((season) => {
       const program = programById.get(String(season.program_id));
-      if (!program) return;
-      seasonById.set(String(season.id), { ...season, program });
+      if (program) seasonById.set(String(season.id), { ...season, program });
     });
-
     const castById = new Map();
     castMembers.forEach((cast) => {
       const season = seasonById.get(String(cast.season_id));
       if (season) castById.set(String(cast.id), { ...cast, season });
     });
 
-    const byUrl = new Map();
+    const rows = [];
     for (const row of newsRows) {
-      const directSeason = row.season_id ? seasonById.get(String(row.season_id)) : null;
-      const linkedCast = row.cast_member_id ? castById.get(String(row.cast_member_id)) : null;
-      const season = directSeason || linkedCast?.season || null;
-      if (!season) continue;
-
-      // 신규 다중 연결을 우선 사용하고, 기존 단일 cast_member_id는 호환용으로 유지합니다.
       const linkedIds = (newsCastLinks || [])
         .filter((link) => String(link.news_link_id) === String(row.id))
         .sort((a, b) => a.position - b.position)
         .map((link) => String(link.cast_member_id));
-      const selectedCasts = linkedIds.length
-        ? linkedIds.map((id) => castById.get(id)).filter((cast) => cast && String(cast.season_id) === String(season.id))
-        : (linkedCast && String(linkedCast.season_id) === String(season.id) ? [linkedCast] : []);
-      const normalizedUrl = String(row.url || "").trim();
+      const legacyId = row.cast_member_id ? String(row.cast_member_id) : '';
+      const ids = linkedIds.length ? linkedIds : (legacyId ? [legacyId] : []);
+      const selectedCasts = ids.map((id) => castById.get(id)).filter(Boolean);
+      // 연결 출연자가 있으면 각 출연자의 실제 프로그램·기수를 기준으로 뉴스 노출 범위를 구성합니다.
+      const scopedCasts = selectedCasts.length ? selectedCasts : (() => {
+        const season = row.season_id ? seasonById.get(String(row.season_id)) : null;
+        return season ? [{ season, name: '' }] : [];
+      })();
+      if (!scopedCasts.length) continue;
+      const normalizedUrl = String(row.url || '').trim();
       if (!normalizedUrl) continue;
-
+      const programsForNews = [...new Map(scopedCasts.map((cast) => [String(cast.season.program.id), cast.season.program])).values()];
+      const seasonLabels = [...new Set(scopedCasts.map((cast) => cast.season.display_name || (cast.season.season_number ? `${cast.season.season_number}기` : '')).filter(Boolean))];
       const item = {
-        id: row.id,
-        url: normalizedUrl,
-        title: String(row.title || "").trim() || "제목 미등록 뉴스",
-        publisher: String(row.publisher || "").trim(),
-        published_at: row.published_at || null,
-        updated_at: row.updated_at || null,
+        id: row.id, url: normalizedUrl,
+        title: String(row.title || '').trim() || '제목 미등록 뉴스',
+        publisher: String(row.publisher || '').trim(),
+        published_at: row.published_at || null, updated_at: row.updated_at || null,
         created_at: row.created_at || null,
         sort_order: Number.isFinite(Number(row.sort_order)) ? Number(row.sort_order) : 0,
-        program_id: season.program.id,
-        program_slug: season.program.slug,
-        program_name: season.program.name,
-        season_label: season.display_name || (season.season_number ? `${season.season_number}기` : ""),
-        cast_name: selectedCasts.map((cast) => cast.name).join(", ")
+        program_slugs: programsForNews.map((program) => program.slug),
+        program_names: programsForNews.map((program) => program.name),
+        season_labels: seasonLabels,
+        cast_names: selectedCasts.map((cast) => cast.name)
       };
-
-      const previous = byUrl.get(normalizedUrl);
-      if (!previous || (item.cast_name && !previous.cast_name)) {
-        byUrl.set(normalizedUrl, item);
-      }
+      const existing = rows.find((candidate) => candidate.url === normalizedUrl);
+      if (existing) {
+        existing.program_slugs = [...new Set([...existing.program_slugs, ...item.program_slugs])];
+        existing.program_names = [...new Set([...existing.program_names, ...item.program_names])];
+        existing.season_labels = [...new Set([...existing.season_labels, ...item.season_labels])];
+        existing.cast_names = [...new Set([...existing.cast_names, ...item.cast_names])];
+        if (!existing.title || existing.title === '제목 미등록 뉴스') existing.title = item.title;
+        if (!existing.publisher) existing.publisher = item.publisher;
+        if (dateTimestamp(item.published_at) > dateTimestamp(existing.published_at)) existing.published_at = item.published_at;
+      } else rows.push(item);
     }
-
-    return [...byUrl.values()].sort((a, b) => {
+    return rows.map((item) => ({
+      ...item,
+      season_label: item.season_labels.join(', '),
+      cast_name: item.cast_names.join(', ')
+    })).sort((a, b) => {
       const dateDiff = dateTimestamp(dateValue(b)) - dateTimestamp(dateValue(a));
       if (dateDiff) return dateDiff;
       if (a.sort_order !== b.sort_order) return a.sort_order - b.sort_order;
@@ -138,9 +141,9 @@
   function render() {
     const query = normalize(state.query);
     const filtered = state.allNews.filter((item) => {
-      const matchesProgram = state.programSlug === "all" || item.program_slug === state.programSlug;
+      const matchesProgram = state.programSlug === "all" || (item.program_slugs || []).includes(state.programSlug);
       const searchable = normalize([
-        item.title, item.publisher, item.cast_name, item.program_name, item.season_label
+        item.title, item.publisher, item.cast_name, (item.program_names || []).join(" "), item.season_label
       ].join(" "));
       return matchesProgram && (!query || searchable.includes(query));
     });
@@ -158,7 +161,7 @@
       list.innerHTML = visible.map((item, index) => {
         const date = dateValue(item);
         const details = [
-          item.program_name,
+          (item.program_names || []).join(", "),
           item.season_label,
           item.cast_name
         ].filter(Boolean).join(" · ");

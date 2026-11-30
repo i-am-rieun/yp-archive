@@ -29,3 +29,15 @@
 .prediction-cancel-button{background:#f3eef1;color:#514950}
 @media(max-width:850px){.prediction-event-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.prediction-section{padding-top:16px!important;padding-bottom:16px!important}.prediction-section .section-heading{margin-bottom:10px}.prediction-event-grid{grid-template-columns:1fr}.prediction-event-card{padding:12px 13px}.prediction-dialog-head,.prediction-dialog-body{padding-left:17px;padding-right:17px}}
+
+/* 참여 집계 및 상위 예측 조합 */
+.prediction-event-card-stats{padding:10px 12px;border:1px solid #f0e6eb;border-radius:10px;background:#fffafb}
+.prediction-stats-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px;color:#514750;font-size:.8rem}
+.prediction-stats-heading strong{font-size:.85rem;color:#8e294d}
+.prediction-stats-heading span{color:var(--muted);font-size:.75rem}
+.prediction-event-card-stats ol,.prediction-stats ol{display:grid;gap:5px;margin:0;padding:0;list-style:none}
+.prediction-event-card-stats li,.prediction-stats li{display:flex;justify-content:space-between;gap:10px;color:#625962;font-size:.77rem;line-height:1.45}
+.prediction-event-card-stats li strong,.prediction-stats li strong{flex:0 0 auto;color:#8e294d;font-size:.75rem}
+.prediction-stats{padding:13px;border:1px solid #eee4e9;border-radius:11px;background:#fffafb}
+.prediction-stats-empty{margin:0;color:var(--muted);font-size:.8rem}
+.prediction-official-result{margin:10px 0 0;padding-top:9px;border-top:1px solid #eee4e9;color:#8e294d;font-size:.82rem;font-weight:750}

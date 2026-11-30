@@ -113,9 +113,31 @@
   }
   function record(label,value,linkNames=false){return `<div class="record-row"><span class="record-label">${escapeHtml(label)}</span><span class="record-value">${renderRecordValue(value,linkNames)}</span></div>`;}
   function renderQuotes(items){
-    const el=$("#profileQuotes");if(!el)return;
-    if(!Array.isArray(items)||!items.length){el.innerHTML=`<p class="empty-text">등록된 어록이 없습니다.</p>`;return;}
-    el.innerHTML=items.map(item=>`<article class="quote-item"><p class="quote-text">“${escapeHtml(item?.text||"")}”</p><span class="quote-episode">어록 ${escapeHtml(currentSeasonNumber ?? "-")}기</span></article>`).join("");
+    const el = $("#profileQuotes");
+    if (!el) return;
+    const quotes = Array.isArray(items) ? items.filter(item => String(item?.text ?? item?.quote ?? "").trim()) : [];
+    if (!quotes.length) {
+      el.innerHTML = `<p class="empty-text">등록된 어록이 없습니다.</p>`;
+      return;
+    }
+    el.innerHTML = quotes.map(item => {
+      const text = item?.text ?? item?.quote ?? "";
+      const episode = String(item?.episode ?? "").trim();
+      let replayLink = "";
+      const replayUrl = String(item?.replay_url ?? "").trim();
+      if (replayUrl) {
+        try {
+          const parsed = new URL(replayUrl);
+          if (["http:", "https:"].includes(parsed.protocol)) {
+            replayLink = `<a class="quote-replay-link" href="${escapeHtml(parsed.href)}" target="_blank" rel="noopener noreferrer">다시보기</a>`;
+          }
+        } catch (_) {}
+      }
+      return `<article class="quote-item">
+        <p class="quote-text">“${escapeHtml(text)}”</p>
+        <div class="quote-meta">${episode ? `<span class="quote-episode">${escapeHtml(episode)}</span>` : ""}${replayLink}</div>
+      </article>`;
+    }).join("");
   }
   function initSpoilerLock(){const wrapper=$("#broadcastSpoiler");const button=$("#spoilerUnlock");if(!wrapper||!button)return;button.addEventListener("click",()=>wrapper.classList.remove("is-locked"));}
   async function loadSeasonCast(seasonId){

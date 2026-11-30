@@ -48,11 +48,12 @@
     }).format(date);
   }
 
-  async function fetchAll(table, columns, filters = []) {
+  async function fetchAll(table, columns, filters = [], orderColumns = ["id"]) {
     const pageSize = 1000;
     const rows = [];
     for (let offset = 0; ; offset += pageSize) {
-      let query = client.from(table).select(columns).order("id", { ascending: true });
+      let query = client.from(table).select(columns);
+      for (const column of orderColumns) query = query.order(column, { ascending: true });
       for (const filter of filters) query = query.eq(filter.column, filter.value);
       const { data, error } = await query.range(offset, offset + pageSize - 1);
       if (error) throw error;
@@ -197,7 +198,7 @@
         fetchAll("seasons", "id,season_number,display_name,program_id", [{ column: "is_published", value: true }]),
         fetchAll("cast_members", "id,name,season_id", [{ column: "is_published", value: true }]),
         fetchAll("cast_news_links", "id,url,title,publisher,published_at,sort_order,is_published,created_at,updated_at,cast_member_id,season_id", [{ column: "is_published", value: true }]),
-        fetchAll("cast_news_link_members", "news_link_id,cast_member_id,position")
+        fetchAll("cast_news_link_members", "news_link_id,cast_member_id,position", [], ["news_link_id", "position"])
       ]);
 
       populatePrograms(programs);

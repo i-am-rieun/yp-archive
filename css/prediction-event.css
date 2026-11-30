@@ -1,52 +1,31 @@
-/* 참여형 연애 예측 이벤트 */
-.prediction-feature{padding:clamp(2.5rem,5vw,4.5rem) 0;background:linear-gradient(135deg,#fff7f7 0%,#f8f5ff 100%);border-top:1px solid #f1e8ed;border-bottom:1px solid #f1e8ed}
-.prediction-feature-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;margin-bottom:1.5rem}
-.prediction-eyebrow{display:inline-block;color:#a34e70;font-size:.68rem;font-weight:800;letter-spacing:.16em}
-.prediction-feature-head h2,.prediction-dialog-head h2{margin:.45rem 0 .5rem;color:#29232a;font-size:clamp(1.5rem,3vw,2.15rem);letter-spacing:-.045em}
-.prediction-feature-head p,.prediction-dialog-head p{margin:0;color:#746a73;line-height:1.65}
-.prediction-live-label{flex:none;padding:.5rem .8rem;border:1px solid #e9cbd8;border-radius:999px;color:#994a69;background:#fff;font-size:.78rem;font-weight:700}
-.prediction-event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-.prediction-event-card{display:flex;flex-direction:column;min-height:205px;padding:1.25rem;border:1px solid #eadfe6;border-radius:18px;background:rgba(255,255,255,.9);box-shadow:0 8px 24px rgba(70,36,55,.045)}
-.prediction-event-card-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:1rem}
-.prediction-program-name{color:#9b5270;font-size:.76rem;font-weight:800}
-.prediction-status{padding:.28rem .55rem;border-radius:999px;background:#f4f0f2;color:#776b73;font-size:.68rem;font-weight:700}
-.prediction-status.is-open{background:#eaf6ef;color:#267448}
-.prediction-event-card h3{margin:0 0 .5rem;color:#302932;font-size:1.12rem;letter-spacing:-.03em}
-.prediction-event-card p{margin:0;color:#756c74;font-size:.85rem;line-height:1.6}
-.prediction-event-meta{margin-top:auto;padding-top:1rem;color:#857983;font-size:.75rem}
-.prediction-event-actions{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-top:1rem}
-.prediction-event-count{color:#7c7079;font-size:.75rem}
-.prediction-open-button,.prediction-submit{border:0;border-radius:10px;background:#9b526f;color:#fff;font:inherit;font-size:.84rem;font-weight:750;padding:.72rem 1rem;cursor:pointer;transition:background .2s,transform .2s}
-.prediction-open-button:hover,.prediction-submit:hover{background:#7e3e59;transform:translateY(-1px)}
-.prediction-open-button:focus-visible,.prediction-submit:focus-visible,.prediction-close:focus-visible{outline:3px solid #d5a1b7;outline-offset:3px}
-.prediction-loading,.prediction-empty{grid-column:1/-1;margin:0;padding:1rem;color:#857983;font-size:.88rem}
-.prediction-dialog{width:min(760px,calc(100% - 28px));max-width:760px;max-height:min(88vh,900px);padding:0;border:1px solid #eadfe6;border-radius:22px;background:#fff;color:#302932;box-shadow:0 24px 80px rgba(37,20,30,.24)}
-.prediction-dialog::backdrop{background:rgba(25,17,23,.58);backdrop-filter:blur(3px)}
-.prediction-dialog-inner{max-height:inherit;overflow:auto}
-.prediction-dialog-head{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:1.4rem 1.5rem;background:rgba(255,255,255,.96);border-bottom:1px solid #f0e8ed}
-.prediction-dialog-head h2{font-size:1.55rem}
-.prediction-close{width:38px;height:38px;flex:none;border:0;border-radius:50%;background:#f5f0f3;color:#5f5059;font-size:1.5rem;cursor:pointer}
-.prediction-dialog-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2rem;padding:1.4rem 1.5rem 1.6rem}
-.prediction-form{display:grid;align-content:start;gap:.85rem}
-.prediction-form label{display:grid;gap:.45rem;color:#51454d;font-size:.83rem;font-weight:700}
-.prediction-form select{width:100%;min-height:46px;padding:.65rem .75rem;border:1px solid #e5dbe1;border-radius:10px;background:#fff;color:#302932;font:inherit;font-weight:500}
-.prediction-form select:focus{outline:2px solid #d8a9bc;outline-offset:1px}
-.prediction-note,.prediction-device-note{margin:0;color:#887b84;font-size:.73rem;line-height:1.55}
-.prediction-feedback{min-height:1.2em;margin:0;color:#9b526f;font-size:.78rem}
-.prediction-feedback.is-error{color:#b13e45}.prediction-feedback.is-success{color:#267448}
-.prediction-submit{width:100%;min-height:46px}
-.prediction-submit:disabled{opacity:.55;cursor:wait;transform:none}
-.prediction-stats{min-width:0;padding:1rem;border:1px solid #eee5eb;border-radius:14px;background:#fcfafb}
-.prediction-stats-heading{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.8rem}
-.prediction-stats-heading h3{margin:0;font-size:.92rem}
-.prediction-stats-heading span{color:#9b526f;font-size:.73rem;font-weight:750}
-.prediction-stat-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem .6rem;padding:.65rem 0;border-bottom:1px solid #f0e9ed}
-.prediction-stat-row:last-child{border-bottom:0}
-.prediction-stat-pair{overflow:hidden;color:#51454d;font-size:.78rem;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
-.prediction-stat-votes{color:#756a72;font-size:.72rem}
-.prediction-stat-track{grid-column:1/-1;height:5px;overflow:hidden;border-radius:99px;background:#eee7eb}
-.prediction-stat-track i{display:block;height:100%;border-radius:99px;background:#c17b98}
-.prediction-result{grid-column:1/-1;padding:1rem;border-radius:12px;background:#f5f0f4;color:#574752;font-size:.85rem;line-height:1.6}
-.prediction-result strong{color:#8d4562}
-@media(max-width:760px){.prediction-event-grid{grid-template-columns:1fr}.prediction-event-card{min-height:0}.prediction-dialog-content{grid-template-columns:1fr}.prediction-feature-head{align-items:flex-start;flex-direction:column;gap:.8rem}.prediction-dialog-head{padding:1.1rem 1rem}.prediction-dialog-content{padding:1rem}.prediction-dialog-head h2{font-size:1.3rem}}
-@media(prefers-reduced-motion:reduce){.prediction-open-button,.prediction-submit{transition:none}}
+/* 연애 예측 이벤트 */
+.prediction-section{background:#fff8fa;border-top:1px solid #f5e7ec;border-bottom:1px solid #f5e7ec}
+.prediction-event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.prediction-event-card{display:flex;flex-direction:column;gap:12px;min-width:0;padding:20px;border:1px solid #eadde2;border-radius:15px;background:#fff;box-shadow:0 8px 24px #3a1c2808}
+.prediction-event-card h3{margin:0;font-size:1.05rem;line-height:1.5}
+.prediction-event-card p{margin:0;color:var(--muted);font-size:.85rem;line-height:1.65}
+.prediction-event-meta{display:flex;flex-wrap:wrap;gap:7px;color:#746b73;font-size:.78rem}
+.prediction-event-meta span{padding:5px 8px;border-radius:999px;background:#f7f1f4}
+.prediction-event-status{font-weight:800;color:#a52c55}
+.prediction-event-status.is-closed{color:#777}
+.prediction-event-action{width:100%;margin-top:auto;padding:11px 15px;border:0;border-radius:9px;background:var(--pink);color:#fff;font:inherit;font-weight:750;cursor:pointer}
+.prediction-event-action:disabled{background:#c8c2c6;cursor:not-allowed}
+.prediction-event-note{margin:16px 0 0;color:var(--muted);font-size:.78rem;line-height:1.6}
+.prediction-dialog{width:min(560px,calc(100% - 28px));max-height:min(86vh,760px);padding:0;border:1px solid #eadde2;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 24px 80px #24151c38}
+.prediction-dialog::backdrop{background:#1d1720a6;backdrop-filter:blur(3px)}
+.prediction-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px 24px 16px;border-bottom:1px solid #f0e8ec}
+.prediction-dialog-head h2{margin:3px 0 6px;font-size:1.25rem}
+.prediction-dialog-head p{margin:0;color:var(--muted);font-size:.85rem;line-height:1.6}
+.prediction-dialog-kicker{font-size:.7rem!important;letter-spacing:.13em;color:var(--pink)!important;font-weight:850}
+.prediction-dialog-close{width:34px;height:34px;flex:0 0 auto;border:0;border-radius:50%;background:#f7f1f4;font-size:1.4rem;line-height:1;cursor:pointer}
+.prediction-dialog-body{display:grid;gap:10px;padding:22px 24px 24px}
+.prediction-dialog-body label{font-size:.85rem;font-weight:750}
+.prediction-dialog-body select{width:100%;min-height:48px;padding:10px 12px;border:1px solid #ded5db;border-radius:9px;background:#fff;color:var(--ink);font:inherit}
+.prediction-pair-count,.prediction-my-choice,.prediction-dialog-status{margin:0;color:var(--muted);font-size:.8rem;line-height:1.55}
+.prediction-my-choice{padding:10px 12px;border-radius:9px;background:#fff5f7;color:#8e294d}
+.prediction-dialog-actions{display:flex;gap:9px;margin-top:8px}
+.prediction-save-button,.prediction-cancel-button{flex:1;padding:12px;border:0;border-radius:9px;font:inherit;font-weight:750;cursor:pointer}
+.prediction-save-button{background:var(--pink);color:#fff}.prediction-save-button:disabled{opacity:.55;cursor:wait}
+.prediction-cancel-button{background:#f3eef1;color:#514950}
+@media(max-width:850px){.prediction-event-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.prediction-event-grid{grid-template-columns:1fr}.prediction-event-card{padding:17px}.prediction-dialog-head,.prediction-dialog-body{padding-left:17px;padding-right:17px}}

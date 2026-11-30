@@ -1,5 +1,5 @@
 /* 연애 예측 이벤트 */
-.prediction-section{padding-top:24px!important;padding-bottom:24px!important;background:#fff8fa;border-top:1px solid #f5e7ec;border-bottom:1px solid #f5e7ec}
+.prediction-section{box-sizing:border-box;padding-top:24px!important;padding-bottom:24px!important;background:#fff0f4;border-top:1px solid #f5e7ec;border-bottom:1px solid #f5e7ec}
 .prediction-section .section-heading{margin-bottom:12px}.prediction-section .section-heading p:not(.eyebrow){margin-top:4px}.prediction-event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .prediction-event-card{display:flex;flex-direction:column;gap:7px;min-width:0;padding:13px 15px;border:1px solid #eadde2;border-radius:15px;background:#fff;box-shadow:0 8px 24px #3a1c2808}
 .prediction-event-card h3{margin:0;font-size:.98rem;line-height:1.35}
